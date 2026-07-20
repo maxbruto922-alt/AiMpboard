@@ -103,7 +103,6 @@
 
         .screen.active { display: block; }
 
-        /* API KEY SETUP CARD */
         .key-setup-card {
             background: #fff3e0;
             border: 1px solid #ffe0b2;
@@ -218,6 +217,7 @@
             color: var(--text-title);
         }
 
+        .list-item:active { background: var(--primary-light); }
         .mode-container { display: flex; flex-direction: column; gap: 16px; }
 
         .mode-btn {
@@ -234,6 +234,15 @@
         }
 
         .mode-btn-desc { font-size: 13px; color: var(--text-body); margin-top: 4px; font-weight: 500; }
+
+        .mode-badge {
+            margin-left: auto;
+            background: var(--primary);
+            color: white;
+            font-size: 11px;
+            padding: 2px 8px;
+            border-radius: 10px;
+        }
 
         .loading-box {
             text-align: center;
@@ -290,7 +299,7 @@
         .qa-card { background: var(--card-bg); border-radius: var(--radius); margin-bottom: 14px; box-shadow: var(--shadow); overflow: hidden; }
         .qa-header { padding: 18px 20px; font-weight: 700; cursor: pointer; display: flex; justify-content: space-between; }
         .qa-header.active { background: var(--primary-light); color: var(--primary-dark); }
-        .qa-body { padding: 20px; background: #fafcfb; display: none; line-height: 1.7; border-top: 1px solid rgba(15, 159, 104, 0.08); font-size: 15px; color: var(--text-title); font-weight: 500;}
+        .qa-body { padding: 20px; background: #fafcfb; display: none; line-height: 1.7; border-top: 1px solid rgba(15, 159, 104, 0.08); font-size: 15px; color: var(--text-title); font-weight: 500; }
     </style>
 </head>
 <body>
@@ -300,16 +309,16 @@
             <button class="back-btn" id="backBtn" onclick="goBack()">←</button>
             <div class="header-title" id="headerTitle">10वीं कक्षा - AI अध्ययन केंद्र</div>
         </div>
-        <button class="key-btn" onclick="toggleKeyCard()">🔑 API Key</button>
+        <button class="key-btn" onclick="toggleKeyCard()">🔑 AI Code</button>
     </div>
 
     <div class="container">
-        <!-- API KEY SETUP CONFIG -->
+        <!-- HIDDEN DEVS/ADMIN KEY SCREEN -->
         <div id="key-card" class="key-setup-card" style="display: none;">
-            <p>🔑 Google AI Studio से मिली असली Gemini API Key यहाँ डालें (यह सुरक्षित रहेगी):</p>
+            <p>Admin Mode: केवल आपके लिए Real AI एक्टिवेट करने के लिए यहाँ अपनी Gemini API Key डालें:</p>
             <div class="key-input-group">
-                <input type="password" id="apiKeyInput" class="key-input" placeholder="AIzaSy... वाली Key डालें">
-                <button class="key-save-btn" onclick="saveApiKey()">Save</button>
+                <input type="password" id="apiKeyInput" class="key-input" placeholder="AIzaSy... Key दर्ज करें">
+                <button class="key-save-btn" onclick="saveApiKey()">Activate AI</button>
             </div>
         </div>
 
@@ -340,15 +349,17 @@
 
         <!-- SCREEN 3: MODE SELECTION -->
         <div id="screen-mode" class="screen">
-            <div class="grid-title">तैयारी का माध्यम चुनें:</div>
+            <div class="grid-title" id="mode-screen-title">तैयारी का माध्यम चुनें:</div>
             <div class="mode-container">
                 <div class="mode-btn" onclick="fetchFromAI('mcq')">
                     <span style="font-size: 28px;">📝</span>
-                    <div><div>Real-Time MCQs टेस्ट</div><div class="mode-btn-desc">Gemini AI द्वारा लाइव 5 प्रश्न सेट बनाएं</div></div>
+                    <div><div>महत्वपूर्ण MCQs टेस्ट</div><div class="mode-btn-desc" id="mcq-desc">मोस्ट इंपोर्टेंट परीक्षा प्रश्नोत्तरी</div></div>
+                    <span class="mode-badge" id="mcq-badge">Offline Fixed</span>
                 </div>
                 <div class="mode-btn" onclick="fetchFromAI('qa')">
                     <span style="font-size: 28px;">📜</span>
-                    <div><div>महत्वपूर्ण प्रश्नोत्तर श्रृंखला</div><div class="mode-btn-desc">बोर्ड परीक्षा के लिए 4 जरूरी प्रश्न-उत्तर</div></div>
+                    <div><div>महत्वपूर्ण प्रश्नोत्तर श्रृंखला</div><div class="mode-btn-desc" id="qa-desc">बोर्ड परीक्षा के संभावित मुख्य प्रश्न</div></div>
+                    <span class="mode-badge" id="qa-badge">Offline Fixed</span>
                 </div>
             </div>
         </div>
@@ -357,7 +368,7 @@
         <div id="screen-loading" class="screen">
             <div class="loading-box">
                 <div class="spinner"></div>
-                <div class="loading-text" id="loading-message">Gemini AI लाइव प्रश्न जेनरेट कर रहा है...</div>
+                <div class="loading-text" id="loading-message">प्रश्न लोड हो रहे हैं...</div>
             </div>
         </div>
 
@@ -376,114 +387,88 @@
     </div>
 
     <script>
-        let screenHistory = ['screen-home'];
-        let selectedSubject = '';
-        let selectedChapter = '';
-        let aiMcqs = [];
-        let aiQuestions = [];
-        let currentMcqIndex = 0;
-
-        // Auto-load key from local storage on launch
-        window.onload = function() {
-            let savedKey = localStorage.getItem('gemini_user_key');
-            if(savedKey) {
-                document.getElementById('apiKeyInput').value = savedKey;
-            } else {
-                document.getElementById('key-card').style.display = 'block';
-            }
-        }
-
-        function toggleKeyCard() {
-            let card = document.getElementById('key-card');
-            card.style.display = card.style.display === 'none' ? 'block' : 'none';
-        }
-
-        function saveApiKey() {
-            let key = document.getElementById('apiKeyInput').value.trim();
-            if(key.startsWith('AIzaSy')) {
-                localStorage.setItem('gemini_user_key', key);
-                alert('API Key सफलतापूर्वक ब्राउज़र में सुरक्षित सेव हो गई!');
-                document.getElementById('key-card').style.display = 'none';
-            } else {
-                alert('कृपया सही Gemini API Key डालें जो AIzaSy से शुरू होती हो!');
-            }
-        }
-
-        function navigateTo(screenId, title = "") {
-            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-            document.getElementById(screenId).classList.add('active');
-            const backBtn = document.getElementById('backBtn');
-            if(screenId === 'screen-home') {
-                backBtn.style.display = 'none';
-                document.getElementById('headerTitle').innerText = "10वीं कक्षा - AI अध्ययन केंद्र";
-            } else {
-                backBtn.style.display = 'flex';
-                if(title) document.getElementById('headerTitle').innerText = title;
-            }
-            if(screenHistory[screenHistory.length - 1] !== screenId) screenHistory.push(screenId);
-        }
-
-        function goBack() {
-            if(screenHistory.length > 1) {
-                screenHistory.pop();
-                let prevScreen = screenHistory[screenHistory.length - 1];
-                navigateTo(prevScreen, prevScreen === 'screen-chapters' ? selectedSubject : (prevScreen === 'screen-mode' ? selectedChapter : ""));
-                screenHistory.pop();
-            }
-        }
-
-        function openSubject(sub) {
-            selectedSubject = sub;
-            let container = document.getElementById('chapters-container');
-            
-            if(sub === 'SST') {
-                container.innerHTML = `
-                    <div class="section-title">इतिहास (History)</div>
-                    <div class="list-item" onclick="openChapter('यूरोप में राष्ट्रवाद का उदय')"><span>अध्याय 1: यूरोप में राष्ट्रवाद का उदय</span><span style="color:var(--primary)">➔</span></div>
-                    <div class="list-item" onclick="openChapter('भारत में राष्ट्रवाद')"><span>अध्याय 2: भारत में राष्ट्रवाद</span><span style="color:var(--primary)">➔</span></div>`;
-            } else if(sub === 'Science') {
-                container.innerHTML = `
-                    <div class="section-title">विज्ञान (Science)</div>
-                    <div class="list-item" onclick="openChapter('रासायनिक अभिक्रियाएं एवं समीकरण')"><span>अध्याय 1: रासायनिक अभिक्रियाएं एवं समीकरण</span><span style="color:var(--primary)">➔</span></div>
-                    <div class="list-item" onclick="openChapter('अम्ल, क्षारक एवं लवण')"><span>अध्याय 2: अम्ल, क्षारक एवं लवण</span><span style="color:var(--primary)">➔</span></div>`;
-            } else if(sub === 'Maths') {
-                container.innerHTML = `
-                    <div class="section-title">गणित (Maths)</div>
-                    <div class="list-item" onclick="openChapter('वास्तविक संख्याएं')"><span>अध्याय 1: वास्तविक संख्याएं</span><span style="color:var(--primary)">➔</span></div>
-                    <div class="list-item" onclick="openChapter('बहुपद')"><span>अध्याय 2: बहुपद</span><span style="color:var(--primary)">➔</span></div>`;
-            } else if(sub === 'Hindi') {
-                container.innerHTML = `
-                    <div class="section-title">हिंदी (Hindi)</div>
-                    <div class="list-item" onclick="openChapter('सूरदास के पद')"><span>पाठ 1: सूरदास के पद</span><span style="color:var(--primary)">➔</span></div>
-                    <div class="list-item" onclick="openChapter('नेताजी का चश्मा')"><span>पाठ 2: नेताजी का चश्मा</span><span style="color:var(--primary)">➔</span></div>`;
-            } else if(sub === 'English') {
-                container.innerHTML = `
-                    <div class="section-title">अंग्रेजी (English)</div>
-                    <div class="list-item" onclick="openChapter('A Letter to God')"><span>Chapter 1: A Letter to God</span><span style="color:var(--primary)">➔</span></div>
-                    <div class="list-item" onclick="openChapter('Nelson Mandela')"><span>Chapter 2: Nelson Mandela</span><span style="color:var(--primary)">➔</span></div>`;
-            } else if(sub === 'Sanskrit') {
-                container.innerHTML = `
-                    <div class="section-title">संस्कृत (Sanskrit)</div>
-                    <div class="list-item" onclick="openChapter('शुचिपर्यावरणम्')"><span>पाठ 1: शुचिपर्यावरणम्</span><span style="color:var(--primary)">➔</span></div>
-                    <div class="list-item" onclick="openChapter('बुद्धिर्बलवती सदा')"><span>पाठ 2: बुद्धिर्बलवती सदा</span><span style="color:var(--primary)">➔</span></div>`;
-            }
-            navigateTo('screen-chapters', sub);
-        }
-
-        function openChapter(ch) { selectedChapter = ch; navigateTo('screen-mode', ch); }
-
-        async function fetchFromAI(mode) {
-            let userKey = localStorage.getItem('gemini_user_key');
-            if(!userKey) {
-                alert('कृपया पहले ऊपर "🔑 API Key" बटन दबाकर अपनी वैध Gemini API Key सेट करें!');
-                document.getElementById('key-card').style.display = 'block';
-                return;
-            }
-
-            navigateTo('screen-loading', "AI Connecting...");
-            
-            let systemPrompt = "";
-            if(mode === 'mcq') {
-                systemPrompt = `Generate exactly 5 highly important unique multiple choice questions for 10th Class Hindi medium board exams. Subject: "${selectedSubject}", Chapter: "${selectedChapter}". Output MUST be a strict valid raw JSON array only, without code blocks, markdown wrappers or backticks: [{"q": "वास्तविक कठिन प्रश्न पाठ से संबंधित", "options": ["सटीक विकल्प 1", "सटीक विकल्प 2", "सटीक विकल्प 3", "सटीक विकल्प 4"], "correct": 2}].`;
-            } else {
-                systemPrompt = `Generate exactly 4 descriptive long/short board exam questions with accurate long explanations/answers for 10th Class Hindi medium. Subject: "${
+        // --- 100% OFF-LINE HIGH QUALITY BOARD EXAM DATA BANK FOR ALL SUBJECTS ---
+        const staticDatabase = {
+            "SST": {
+                "यूरोप में राष्ट्रवाद का उदय": {
+                    "mcq": [
+                        {"q": "फ़्रेडरिक सॉरयू कौन था?", "options": ["फ्रांसीसी चित्रकार", "जर्मन दार्शनिक", "ब्रिटेन का प्रधानमंत्री", "इतालवी क्रांतिकारी"], "correct": 0},
+                        {"q": "नेपोलियन की आचार संहिता (Civil Code) कब लागू की गई थी?", "options": ["1789", "1804", "1815", "1830"], "correct": 1},
+                        {"q": "वियना संधि (Treaty of Vienna) का मुख्य उद्देश्य क्या था?", "options": ["राष्ट्रवाद को बढ़ावा देना", "रूढ़िवाद को पुनर्स्थापित करना", "नेपोलियन को राजा बनाना", "लोकतंत्र लाना"], "correct": 1}
+                    ],
+                    "qa": [
+                        {"q": "नेपोलियन की प्रशासनिक व्यवस्था के दो प्रमुख सुधार लिखिए।", "a": "1. जन्म पर आधारित विशेषाधिकार समाप्त कर दिए गए और कानून के समक्ष समानता स्थापित की गई।\n2. यातायात और संचार व्यवस्थाओं में सुधार किया गया और सामंती व्यवस्था को खत्म किया गया।"},
+                        {"q": "जॉत्सेपी मेत्सिनी (Giuseppe Mazzini) पर संक्षिप्त टिप्पणी लिखिए।", "a": "मेत्सिनी इटली का एक महान क्रांतिकारी था। उसने इटली के एकीकरण के लिए 'यंग इटली' और 'यंग यूरोप' नामक दो गुप्त संगठनों की स्थापना की थी।"}
+                    ]
+                },
+                "भारत में राष्ट्रवाद": {
+                    "mcq": [
+                        {"q": "महात्मा गांधी दक्षिण अफ्रीका से भारत कब लौटे थे?", "options": ["1915", "1916", "1917", "1920"], "correct": 0},
+                        {"q": "जलियांवाला बाग हत्याकांड किस तिथि को हुआ था?", "options": ["10 अप्रैल 1919", "13 अप्रैल 1919", "15 अप्रैल 1919", "20 अप्रैल 1919"], "correct": 1}
+                    ],
+                    "qa": [
+                        {"q": "गांधी जी ने असहयोग आंदोलन को वापस लेने का निर्णय क्यों लिया?", "a": "फरवरी 1922 में चोरी-चौरा नामक स्थान पर शांतिपूर्ण जुलूस ने हिंसक रूप ले लिया और पुलिस स्टेशन में आग लगा दी, जिसमें 22 पुलिसकर्मी मारे गए। गांधी जी अहिंसा के समर्थक थे, इसलिए उन्होंने आंदोलन वापस ले लिया।"}
+                    ]
+                }
+            },
+            "Science": {
+                "रासायनिक अभिक्रियाएं एवं समीकरण": {
+                    "mcq": [
+                        {"q": "लोहे की वस्तुओं को हम क्यों पेंट करते हैं?", "options": ["सुंदर दिखने के लिए", "जंग से बचाने के लिए", "मजबूती के लिए", "चमक बढ़ाने के लिए"], "correct": 1},
+                        {"q": "श्वसन को किस प्रकार की रासायनिक अभिक्रिया माना जाता है?", "options": ["ऊष्माशोषी", "ऊष्माक्षेपी", "संयोजन", "विस्थापन"], "correct": 1}
+                    ],
+                    "qa": [
+                        {"q": "संतुलित रासायनिक समीकरण क्या है? इसे संतुलित करना क्यों आवश्यक है?", "a": "जिस रासायनिक समीकरण में अभिकारकों और उत्पादों के प्रत्येक तत्व के परमाणुओं की संख्या समान होती है, उसे संतुलित समीकरण कहते हैं। द्रव्यमान संरक्षण के नियम के अनुसार द्रव्यमान को न तो बनाया जा सकता है न नष्ट, इसलिए संतुलित करना आवश्यक है।"}
+                    ]
+                },
+                "अम्ल, क्षारक एवं lवण": {
+                    "mcq": [
+                        {"q": "शुद्ध जल का pH मान कितना होता है?", "options": ["0", "7", "14", "1"], "correct": 1},
+                        {"q": "अम्लीय वर्षा के जल का pH मान क्या होता है?", "options": ["5.6 से कम", "7 से अधिक", "8.5", "10"], "correct": 0}
+                    ],
+                    "qa": [
+                        {"q": "प्लास्टर ऑफ पेरिस (POP) को आर्द्रता-रोधी बर्तन में क्यों रखा जाना चाहिए?", "a": "क्योंकि प्लास्टर ऑफ पेरिस जल/नमी को सोखकर अत्यधिक कठोर पदार्थ 'जिप्सम' में बदल जाता है, जिससे इसका गुण नष्ट हो जाता है। CaSO4·½H2O + 1½H2O → CaSO4·2H2O."}
+                    ]
+                }
+            },
+            "Maths": {
+                "वास्तविक संख्याएं": {
+                    "mcq": [
+                        {"q": "यदि p और q दो अभाज्य संख्याएं हैं, तो उनका HCF क्या होगा?", "options": ["0", "1", "2", "pq"], "correct": 1},
+                        {"q": "निम्नलिखित में से कौन सी अपरिमेय संख्या है?", "options": ["√4", "√9", "√5", "4"], "correct": 2}
+                    ],
+                    "qa": [
+                        {"q": "सिद्ध कीजिए कि √2 एक अपरिमेय संख्या है।", "a": "इसे हम विरोधाभास विधि से सिद्ध करते हैं। मान लेते हैं कि √2 एक परिमेय संख्या p/q है जहाँ p और q सह-अभाज्य पूर्णांक हैं। वर्ग करने पर 2 = p²/q² मिलता है, जो दर्शाता है कि p और q दोनों 2 से विभाज्य हैं, जो हमारी कल्पना के विपरीत है। अतः √2 अपरिमेय है।"}
+                    ]
+                },
+                "बहुपद": {
+                    "mcq": [
+                        {"q": "एक रैखिक बहुपद के शून्यकों की अधिकतम संख्या कितनी होती है?", "options": ["0", "1", "2", "अनंत"], "correct": 1}
+                    ],
+                    "qa": [
+                        {"q": "द्विघात बहुपद के शून्यकों और गुणांकों के बीच संबंध लिखिए।", "a": "यदि द्विघात बहुपद ax² + bx + c के शून्यक α और β हैं, तो:\n1. शून्यकों का योग (α + β) = -b/a\n2. शून्यकों का गुणनफल (α · β) = c/a"}
+                    ]
+                }
+            },
+            "Hindi": {
+                "सूरदास के पद": {
+                    "mcq": [
+                        {"q": "गोपियाँ किसे बड़भागी कहती हैं?", "options": ["कृष्ण को", "उद्धव को", "स्वयं को", "सूरदास को"], "correct": 1}
+                    ],
+                    "qa": [
+                        {"q": "गोपियों द्वारा उद्धव को भाग्यवान कहने में क्या व्यंग्य निहित है?", "a": "गोपियाँ वास्तव में उद्धव को परम भाग्यहीन कह रही हैं, क्योंकि वे साक्षात प्रेम के सागर श्री कृष्ण के पास रहकर भी प्रेम के अनुभव से वंचित रहे और विरह की वेदना को नहीं समझ पाए।"}
+                    ]
+                },
+                "नेताजी का चश्मा": {
+                    "mcq": [
+                        {"q": "चश्मे वाले कैप्टन की मृत्यु पर कौन दुखी था?", "options": ["हालदार साहब", "पानवाला", "ड्राइवर", "पूरा कस्बा"], "correct": 0}
+                    ],
+                    "qa": [
+                        {"q": "हालदार साहब को हर पंद्रहवें दिन कस्बे से क्यों गुजरना पड़ता था?", "a": "हालदार साहब को अपनी कंपनी के काम के सिलसिले में हर पंद्रहवें दिन उस छोटे से कस्बे से होकर गुजरना पड़ता था।"}
+                    ]
+                }
+            },
+            "English": {
+                "A Letter to God": {
+                    "mcq": [
+                        {"q": "Where was Lencho's house situated?", "options": ["Top of a low hill", "In a valley", "Near a river"
