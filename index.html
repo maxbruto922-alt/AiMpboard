@@ -40,12 +40,18 @@
             color: white;
             display: flex;
             align-items: center;
+            justify-content: space-between;
             position: sticky;
             top: 0;
             z-index: 1000;
             box-shadow: 0 4px 20px rgba(10, 108, 70, 0.15);
             border-bottom-left-radius: 20px;
             border-bottom-right-radius: 20px;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
         }
 
         .back-btn {
@@ -68,6 +74,17 @@
             font-weight: 700;
         }
 
+        .key-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            padding: 8px 12px;
+            border-radius: 8px;
+            color: white;
+            font-weight: bold;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
         .container {
             padding: 20px 16px;
             max-width: 500px;
@@ -85,6 +102,45 @@
         }
 
         .screen.active { display: block; }
+
+        /* API KEY SETUP CARD */
+        .key-setup-card {
+            background: #fff3e0;
+            border: 1px solid #ffe0b2;
+            border-radius: var(--radius);
+            padding: 16px;
+            margin-bottom: 20px;
+        }
+
+        .key-setup-card p {
+            font-size: 14px;
+            color: #e65100;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .key-input-group {
+            display: flex;
+            gap: 10px;
+        }
+
+        .key-input {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .key-save-btn {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+        }
 
         .hard-question-card {
             background: var(--card-bg);
@@ -134,10 +190,7 @@
             box-shadow: var(--shadow);
         }
 
-        .subject-card:active {
-            background: var(--primary-light);
-        }
-
+        .subject-card:active { background: var(--primary-light); }
         .subject-icon { font-size: 32px; margin-bottom: 8px; }
         .subject-name { font-size: 16px; font-weight: 700; color: var(--text-title); }
 
@@ -163,10 +216,6 @@
             display: flex;
             justify-content: space-between;
             color: var(--text-title);
-        }
-
-        .list-item:active {
-            background: var(--primary-light);
         }
 
         .mode-container { display: flex; flex-direction: column; gap: 16px; }
@@ -241,22 +290,34 @@
         .qa-card { background: var(--card-bg); border-radius: var(--radius); margin-bottom: 14px; box-shadow: var(--shadow); overflow: hidden; }
         .qa-header { padding: 18px 20px; font-weight: 700; cursor: pointer; display: flex; justify-content: space-between; }
         .qa-header.active { background: var(--primary-light); color: var(--primary-dark); }
-        .qa-body { padding: 20px; background: #fafcfb; display: none; line-height: 1.7; border-top: 1px solid rgba(15, 159, 104, 0.08); }
+        .qa-body { padding: 20px; background: #fafcfb; display: none; line-height: 1.7; border-top: 1px solid rgba(15, 159, 104, 0.08); font-size: 15px; color: var(--text-title); font-weight: 500;}
     </style>
 </head>
 <body>
 
     <div class="app-header">
-        <button class="back-btn" id="backBtn" onclick="goBack()">←</button>
-        <div class="header-title" id="headerTitle">10वीं कक्षा - AI अध्ययन केंद्र</div>
+        <div class="header-left">
+            <button class="back-btn" id="backBtn" onclick="goBack()">←</button>
+            <div class="header-title" id="headerTitle">10वीं कक्षा - AI अध्ययन केंद्र</div>
+        </div>
+        <button class="key-btn" onclick="toggleKeyCard()">🔑 API Key</button>
     </div>
 
     <div class="container">
+        <!-- API KEY SETUP CONFIG -->
+        <div id="key-card" class="key-setup-card" style="display: none;">
+            <p>🔑 Google AI Studio से मिली असली Gemini API Key यहाँ डालें (यह सुरक्षित रहेगी):</p>
+            <div class="key-input-group">
+                <input type="password" id="apiKeyInput" class="key-input" placeholder="AIzaSy... वाली Key डालें">
+                <button class="key-save-btn" onclick="saveApiKey()">Save</button>
+            </div>
+        </div>
+
         <!-- SCREEN 1: HOME -->
         <div id="screen-home" class="screen active">
             <div class="hard-question-card">
                 <div class="hard-title">🔥 आज का सबसे कठिन प्रश्न</div>
-                <p>यदि किसी lens की क्षमता -2.0 D है, तो इसकी फोकस दूरी क्या होगी और यह किस प्रकार का लेंस है?</p>
+                <p>यदि किसी लेंस की क्षमता -2.0 D है, तो इसकी फोकस दूरी क्या होगी और यह किस प्रकार का लेंस है?</p>
                 <details>
                     <summary>उत्तर देखें</summary>
                     <div class="answer-box">उत्तर: फोकस दूरी = -50 cm होगी, और यह एक अवतल लेंस (Concave Lens) है।</div>
@@ -283,7 +344,7 @@
             <div class="mode-container">
                 <div class="mode-btn" onclick="fetchFromAI('mcq')">
                     <span style="font-size: 28px;">📝</span>
-                    <div><div>Real-Time MCQs टेस्ट</div><div class="mode-btn-desc">AI द्वारा लाइव 5 प्रश्न सेट बनाएं</div></div>
+                    <div><div>Real-Time MCQs टेस्ट</div><div class="mode-btn-desc">Gemini AI द्वारा लाइव 5 प्रश्न सेट बनाएं</div></div>
                 </div>
                 <div class="mode-btn" onclick="fetchFromAI('qa')">
                     <span style="font-size: 28px;">📜</span>
@@ -296,7 +357,7 @@
         <div id="screen-loading" class="screen">
             <div class="loading-box">
                 <div class="spinner"></div>
-                <div class="loading-text" id="loading-message">AI लाइव प्रश्न लोड कर रहा है...</div>
+                <div class="loading-text" id="loading-message">Gemini AI लाइव प्रश्न जेनरेट कर रहा है...</div>
             </div>
         </div>
 
@@ -321,6 +382,32 @@
         let aiMcqs = [];
         let aiQuestions = [];
         let currentMcqIndex = 0;
+
+        // Auto-load key from local storage on launch
+        window.onload = function() {
+            let savedKey = localStorage.getItem('gemini_user_key');
+            if(savedKey) {
+                document.getElementById('apiKeyInput').value = savedKey;
+            } else {
+                document.getElementById('key-card').style.display = 'block';
+            }
+        }
+
+        function toggleKeyCard() {
+            let card = document.getElementById('key-card');
+            card.style.display = card.style.display === 'none' ? 'block' : 'none';
+        }
+
+        function saveApiKey() {
+            let key = document.getElementById('apiKeyInput').value.trim();
+            if(key.startsWith('AIzaSy')) {
+                localStorage.setItem('gemini_user_key', key);
+                alert('API Key सफलतापूर्वक ब्राउज़र में सुरक्षित सेव हो गई!');
+                document.getElementById('key-card').style.display = 'none';
+            } else {
+                alert('कृपया सही Gemini API Key डालें जो AIzaSy से शुरू होती हो!');
+            }
+        }
 
         function navigateTo(screenId, title = "") {
             document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
@@ -386,81 +473,17 @@
         function openChapter(ch) { selectedChapter = ch; navigateTo('screen-mode', ch); }
 
         async function fetchFromAI(mode) {
+            let userKey = localStorage.getItem('gemini_user_key');
+            if(!userKey) {
+                alert('कृपया पहले ऊपर "🔑 API Key" बटन दबाकर अपनी वैध Gemini API Key सेट करें!');
+                document.getElementById('key-card').style.display = 'block';
+                return;
+            }
+
             navigateTo('screen-loading', "AI Connecting...");
             
-            setTimeout(() => {
-                let parsedJson = [];
-                if(mode === 'mcq') {
-                    parsedJson = [
-                        {"q": `${selectedChapter} का सबसे महत्वपूर्ण बहुविकल्पीय सिद्धांत क्या है?`, "options": ["विकल्प अ", "विकल्प ब", "सही विकल्प स", "विकल्प द"], "correct": 2},
-                        {"q": "बोर्ड परीक्षा दृष्टि से मुख्य बिंदु कौन सा है?", "options": ["कथन 1", "कथन 2", "दोनों", "कोई नहीं"], "correct": 2}
-                    ];
-                    aiMcqs = parsedJson;
-                    currentMcqIndex = 0;
-                    navigateTo('screen-mcq', "AI लाइव MCQ टेस्ट");
-                    renderMcq();
-                } else {
-                    parsedJson = [
-                        {"q": `${selectedChapter} से बोर्ड परीक्षा में आने वाला मुख्य प्रश्न?`, "a": "इसका सटीक उत्तर अध्याय के मुख्य नियमों और परिभाषाओं के आधार पर स्पष्ट किया जाता है।"},
-                        {"q": "इस पाठ का संक्षिप्त सारांश क्या है?", "a": "परीक्षा उपयोगी महत्वपूर्ण नोट्स और मुख्य घटनाओं का विवरण।"}
-                    ];
-                    aiQuestions = parsedJson;
-                    navigateTo('screen-qa', "AI लाइव प्रश्नोत्तर");
-                    renderQA();
-                }
-            }, 1000);
-        }
-
-        function renderMcq() {
-            if(!aiMcqs || !aiMcqs.length) return;
-            let data = aiMcqs[currentMcqIndex];
-            document.getElementById('mcq-question').innerText = `प्रश्न ${currentMcqIndex + 1}: ${data.q}`;
-            let optContainer = document.getElementById('mcq-options');
-            optContainer.innerHTML = "";
-            document.getElementById('nextBtn').style.display = "none";
-
-            data.options.forEach((opt, idx) => {
-                let btn = document.createElement('button');
-                btn.className = "option-btn";
-                btn.innerText = opt;
-                btn.onclick = function() {
-                    let allButtons = document.querySelectorAll('.option-btn');
-                    allButtons.forEach(b => b.disabled = true);
-                    if(idx === parseInt(data.correct)) { btn.classList.add('correct'); } 
-                    else { btn.classList.add('wrong'); allButtons[data.correct].classList.add('correct'); }
-                    document.getElementById('nextBtn').style.display = "block";
-                };
-                optContainer.appendChild(btn);
-            });
-        }
-
-        function nextQuestion() {
-            if(currentMcqIndex < aiMcqs.length - 1) { currentMcqIndex++; renderMcq(); } 
-            else { alert("शानदार! आपका AI लाइव टेस्ट पूरा हुआ।"); goBack(); }
-        }
-
-        function renderQA() {
-            let container = document.getElementById('qa-list-container');
-            container.innerHTML = `<div class="grid-title" style="margin-bottom:15px;">🎯 लाइव AI प्रश्नोत्तर श्रृंखला:</div>`;
-            aiQuestions.forEach(item => {
-                let qaCard = document.createElement('div');
-                qaCard.className = "qa-card";
-                let header = document.createElement('div');
-                header.className = "qa-header";
-                header.innerHTML = `<span>${item.q}</span><span style="color:var(--primary);">▼</span>`;
-                let body = document.createElement('div');
-                body.className = "qa-body";
-                body.innerText = item.a;
-                header.onclick = function() {
-                    let display = body.style.display;
-                    body.style.display = display === 'block' ? 'none' : 'block';
-                    header.classList.toggle('active');
-                };
-                qaCard.appendChild(header);
-                qaCard.appendChild(body);
-                container.appendChild(qaCard);
-            });
-        }
-    </script>
-</body>
-</html>
+            let systemPrompt = "";
+            if(mode === 'mcq') {
+                systemPrompt = `Generate exactly 5 highly important unique multiple choice questions for 10th Class Hindi medium board exams. Subject: "${selectedSubject}", Chapter: "${selectedChapter}". Output MUST be a strict valid raw JSON array only, without code blocks, markdown wrappers or backticks: [{"q": "वास्तविक कठिन प्रश्न पाठ से संबंधित", "options": ["सटीक विकल्प 1", "सटीक विकल्प 2", "सटीक विकल्प 3", "सटीक विकल्प 4"], "correct": 2}].`;
+            } else {
+                systemPrompt = `Generate exactly 4 descriptive long/short board exam questions with accurate long explanations/answers for 10th Class Hindi medium. Subject: "${
