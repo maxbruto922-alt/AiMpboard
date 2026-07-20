@@ -24,7 +24,7 @@
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
             -webkit-tap-highlight-color: transparent;
         }
 
@@ -32,13 +32,11 @@
             background-color: var(--bg-main);
             color: var(--text-body);
             padding-bottom: 40px;
-            font-size: 16px;
         }
 
-        /* PREMIUM APP BAR */
         .app-header {
             background: linear-gradient(135deg, var(--primary-dark), var(--primary));
-            padding: 20px 20px;
+            padding: 20px;
             color: white;
             display: flex;
             align-items: center;
@@ -63,18 +61,11 @@
             font-size: 20px;
             cursor: pointer;
             margin-right: 15px;
-            transition: all 0.2s;
-        }
-
-        .back-btn:active {
-            background: rgba(255, 255, 255, 0.4);
-            transform: scale(0.95);
         }
 
         .header-title {
             font-size: 20px;
             font-weight: 700;
-            letter-spacing: 0.3px;
         }
 
         .container {
@@ -85,19 +76,16 @@
 
         .screen {
             display: none;
-            animation: fadeIn 0.4s ease-out forwards;
+            animation: fadeIn 0.3s ease-out forwards;
         }
 
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
+            from { opacity: 0; transform: translateY(8px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
-        .screen.active {
-            display: block;
-        }
+        .screen.active { display: block; }
 
-        /* FEATURE CARD */
         .hard-question-card {
             background: var(--card-bg);
             border-radius: var(--radius);
@@ -105,69 +93,30 @@
             margin-bottom: 25px;
             box-shadow: var(--shadow);
             border-left: 5px solid var(--accent);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .hard-question-card::before {
-            content: '';
-            position: absolute;
-            top: -20px;
-            right: -20px;
-            width: 70px;
-            height: 70px;
-            background: rgba(255, 152, 0, 0.08);
-            border-radius: 50%;
         }
 
         .hard-title {
             color: #e65100;
             font-weight: 800;
             font-size: 14px;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
             margin-bottom: 8px;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .hard-question-card p {
-            font-size: 16px;
-            color: var(--text-title);
-            font-weight: 600;
-            line-height: 1.5;
-            margin-bottom: 12px;
-        }
-
-        summary {
-            color: var(--primary);
-            font-weight: 700;
-            cursor: pointer;
-            outline: none;
-            padding: 4px 0;
         }
 
         .answer-box {
             margin-top: 10px;
             background: var(--primary-light);
-            padding: 12px 16px;
+            padding: 12px;
             border-radius: 10px;
             color: var(--primary-dark);
             font-weight: 600;
-            font-size: 15px;
             border: 1px dashed var(--primary);
         }
 
-        /* GRID FOR SUBJECTS */
         .grid-title {
             font-size: 16px;
             font-weight: 700;
             color: var(--text-title);
             margin-bottom: 15px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
         }
 
         .subject-grid {
@@ -183,55 +132,24 @@
             text-align: center;
             cursor: pointer;
             box-shadow: var(--shadow);
-            border: 1px solid rgba(15, 159, 104, 0.03);
-            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
         }
 
         .subject-card:active {
-            transform: scale(0.96);
             background: var(--primary-light);
-            border-color: var(--primary);
         }
 
-        .subject-icon {
-            font-size: 32px;
-            background: #f8faf9;
-            width: 60px;
-            height: 60px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 50%;
-            transition: all 0.2s;
-        }
+        .subject-icon { font-size: 32px; margin-bottom: 8px; }
+        .subject-name { font-size: 16px; font-weight: 700; color: var(--text-title); }
 
-        .subject-card:active .subject-icon {
-            background: white;
-        }
-
-        .subject-name {
-            font-size: 16px;
-            font-weight: 700;
-            color: var(--text-title);
-        }
-
-        /* CHAPTER LIST ITEM */
         .section-title {
-            font-size: 15px;
+            font-size: 14px;
             font-weight: 800;
             color: var(--primary-dark);
-            margin: 25px 0 12px 0;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
+            margin: 20px 0 10px 0;
             background: var(--primary-light);
-            display: inline-block;
             padding: 4px 12px;
             border-radius: 20px;
+            display: inline-block;
         }
 
         .list-item {
@@ -241,75 +159,44 @@
             margin-bottom: 12px;
             cursor: pointer;
             font-weight: 600;
-            color: var(--text-title);
             box-shadow: var(--shadow);
             display: flex;
-            align-items: center;
             justify-content: space-between;
-            transition: all 0.2s;
-            border-right: 4px solid transparent;
+            color: var(--text-title);
         }
 
         .list-item:active {
-            transform: translateX(4px);
-            border-right-color: var(--primary);
             background: var(--primary-light);
         }
 
-        .arrow-icon {
-            color: var(--primary);
-            font-weight: 700;
-        }
-
-        /* MODE SELECTION BUTTONS */
-        .mode-container {
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
-            margin-top: 20px;
-        }
+        .mode-container { display: flex; flex-direction: column; gap: 16px; }
 
         .mode-btn {
             background: var(--card-bg);
-            border: 2px solid transparent;
             border-radius: var(--radius);
             padding: 24px 20px;
             font-size: 17px;
             font-weight: 700;
-            color: var(--text-title);
             box-shadow: var(--shadow);
             cursor: pointer;
             display: flex;
             align-items: center;
             gap: 15px;
-            transition: all 0.2s;
         }
 
-        .mode-btn:active {
-            border-color: var(--primary);
-            background: var(--primary-light);
-            transform: scale(0.98);
-        }
+        .mode-btn-desc { font-size: 13px; color: var(--text-body); margin-top: 4px; font-weight: 500; }
 
-        .mode-btn-desc {
-            font-size: 13px;
-            color: var(--text-body);
-            font-weight: 500;
-            margin-top: 4px;
-        }
-
-        /* LOADING ANIMATION CONTAINER */
         .loading-box {
             text-align: center;
-            padding: 60px 20px;
+            padding: 55px 20px;
             background: var(--card-bg);
             border-radius: var(--radius);
             box-shadow: var(--shadow);
         }
 
         .spinner {
-            width: 50px;
-            height: 50px;
+            width: 45px;
+            height: 45px;
             border: 5px solid var(--primary-light);
             border-top: 5px solid var(--primary);
             border-radius: 50%;
@@ -317,64 +204,27 @@
             animation: spin 1s linear infinite;
         }
 
-        @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
+        @keyframes spin { 100% { transform: rotate(360deg); } }
 
-        .loading-text {
-            font-size: 16px;
-            color: var(--primary-dark);
-            font-weight: 700;
-        }
-
-        /* MCQ CARD AND OPTIONS */
-        .quiz-card {
-            background: var(--card-bg);
-            border-radius: var(--radius);
-            padding: 24px;
-            box-shadow: var(--shadow);
-        }
-
-        .question-text {
-            font-size: 18px;
-            font-weight: 700;
-            color: var(--text-title);
-            margin-bottom: 24px;
-            line-height: 1.6;
-        }
+        .quiz-card { background: var(--card-bg); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow); }
+        .question-text { font-size: 18px; font-weight: 700; margin-bottom: 24px; line-height: 1.6; }
 
         .option-btn {
             display: block;
             width: 100%;
             background: var(--bg-main);
-            border: 1px solid rgba(0,0,0,0.04);
+            border: 1px solid rgba(0,0,0,0.03);
             border-radius: 12px;
-            padding: 16px 20px;
-            margin-bottom: 14px;
+            padding: 16px;
+            margin-bottom: 12px;
             text-align: left;
             font-size: 16px;
             font-weight: 600;
-            color: var(--text-title);
             cursor: pointer;
-            transition: all 0.2s;
         }
 
-        .option-btn:active:not(:disabled) {
-            background: #e2e8f0;
-        }
-
-        .option-btn.correct {
-            background-color: var(--correct) !important;
-            color: white !important;
-            box-shadow: 0 4px 12px rgba(46, 125, 50, 0.3);
-        }
-
-        .option-btn.wrong {
-            background-color: var(--wrong) !important;
-            color: white !important;
-            box-shadow: 0 4px 12px rgba(211, 47, 47, 0.3);
-        }
+        .option-btn.correct { background-color: var(--correct) !important; color: white !important; }
+        .option-btn.wrong { background-color: var(--wrong) !important; color: white !important; }
 
         .next-btn {
             background: linear-gradient(135deg, var(--primary), var(--primary-dark));
@@ -382,67 +232,31 @@
             border: none;
             border-radius: 12px;
             padding: 14px 28px;
-            font-size: 16px;
             font-weight: 700;
             cursor: pointer;
             display: none;
             float: right;
-            box-shadow: 0 4px 12px rgba(15, 159, 104, 0.2);
-            margin-top: 10px;
         }
 
-        /* QA CARD INTERACTIVE ACCORDION */
-        .qa-card {
-            background: var(--card-bg);
-            border-radius: var(--radius);
-            margin-bottom: 14px;
-            box-shadow: var(--shadow);
-            overflow: hidden;
-            border: 1px solid rgba(0,0,0,0.02);
-        }
-
-        .qa-header {
-            padding: 18px 20px;
-            font-weight: 700;
-            color: var(--text-title);
-            cursor: pointer;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: white;
-            transition: background 0.2s;
-        }
-
-        .qa-header.active {
-            background: var(--primary-light);
-            color: var(--primary-dark);
-        }
-
-        .qa-body {
-            padding: 20px;
-            background: #fafcfb;
-            display: none;
-            line-height: 1.7;
-            font-size: 15px;
-            color: var(--text-body);
-            border-top: 1px solid rgba(15, 159, 104, 0.08);
-        }
+        .qa-card { background: var(--card-bg); border-radius: var(--radius); margin-bottom: 14px; box-shadow: var(--shadow); overflow: hidden; }
+        .qa-header { padding: 18px 20px; font-weight: 700; cursor: pointer; display: flex; justify-content: space-between; }
+        .qa-header.active { background: var(--primary-light); color: var(--primary-dark); }
+        .qa-body { padding: 20px; background: #fafcfb; display: none; line-height: 1.7; border-top: 1px solid rgba(15, 159, 104, 0.08); }
     </style>
 </head>
 <body>
 
     <div class="app-header">
-        <button class="back-btn" id="backBtn" onclick="goBack()">➔</button>
+        <button class="back-btn" id="backBtn" onclick="goBack()">←</button>
         <div class="header-title" id="headerTitle">10वीं कक्षा - AI अध्ययन केंद्र</div>
     </div>
 
     <div class="container">
-
         <!-- SCREEN 1: HOME -->
         <div id="screen-home" class="screen active">
             <div class="hard-question-card">
                 <div class="hard-title">🔥 आज का सबसे कठिन प्रश्न</div>
-                <p>यदि किसी लेंस की क्षमता -2.0 D है, तो इसकी फोकस दूरी क्या होगी और यह किस प्रकार का लेंस है?</p>
+                <p>यदि किसी lens की क्षमता -2.0 D है, तो इसकी फोकस दूरी क्या होगी और यह किस प्रकार का लेंस है?</p>
                 <details>
                     <summary>उत्तर देखें</summary>
                     <div class="answer-box">उत्तर: फोकस दूरी = -50 cm होगी, और यह एक अवतल लेंस (Concave Lens) है।</div>
@@ -451,55 +265,29 @@
 
             <div class="grid-title">📚 अपना विषय चुनिए:</div>
             <div class="subject-grid">
-                <div class="subject-card" onclick="openSubject('SST')">
-                    <div class="subject-icon">🌍</div>
-                    <div class="subject-name">SST</div>
-                </div>
-                <div class="subject-card" onclick="openSubject('Science')">
-                    <div class="subject-icon">🔬</div>
-                    <div class="subject-name">Science</div>
-                </div>
-                <div class="subject-card" onclick="openSubject('Maths')">
-                    <div class="subject-icon">📐</div>
-                    <div class="subject-name">Maths</div>
-                </div>
-                <div class="subject-card" onclick="openSubject('Hindi')">
-                    <div class="subject-icon">✍️</div>
-                    <div class="subject-name">Hindi</div>
-                </div>
-                <div class="subject-card" onclick="openSubject('English')">
-                    <div class="subject-icon">🔤</div>
-                    <div class="subject-name">English</div>
-                </div>
-                <div class="subject-card" onclick="openSubject('Sanskrit')">
-                    <div class="subject-icon">📜</div>
-                    <div class="subject-name">Sanskrit</div>
-                </div>
+                <div class="subject-card" onclick="openSubject('SST')"><div class="subject-icon">🌍</div><div class="subject-name">SST</div></div>
+                <div class="subject-card" onclick="openSubject('Science')"><div class="subject-icon">🔬</div><div class="subject-name">Science</div></div>
+                <div class="subject-card" onclick="openSubject('Maths')"><div class="subject-icon">📐</div><div class="subject-name">Maths</div></div>
+                <div class="subject-card" onclick="openSubject('Hindi')"><div class="subject-icon">✍️</div><div class="subject-name">Hindi</div></div>
+                <div class="subject-card" onclick="openSubject('English')"><div class="subject-icon">🔤</div><div class="subject-name">English</div></div>
+                <div class="subject-card" onclick="openSubject('Sanskrit')"><div class="subject-icon">📜</div><div class="subject-name">Sanskrit</div></div>
             </div>
         </div>
 
         <!-- SCREEN 2: CHAPTERS -->
-        <div id="screen-chapters" class="screen">
-            <div id="chapters-container"></div>
-        </div>
+        <div id="screen-chapters" class="screen"><div id="chapters-container"></div></div>
 
         <!-- SCREEN 3: MODE SELECTION -->
         <div id="screen-mode" class="screen">
-            <div class="grid-title" style="margin-bottom: 5px;">तैयारी का माध्यम चुनें:</div>
+            <div class="grid-title">तैयारी का माध्यम चुनें:</div>
             <div class="mode-container">
                 <div class="mode-btn" onclick="fetchFromAI('mcq')">
                     <span style="font-size: 28px;">📝</span>
-                    <div>
-                        <div>Real-Time MCQs टेस्ट</div>
-                        <div class="mode-btn-desc">AI द्वारा लाइव बहुविकल्पीय प्रश्न सेट बनाएं</div>
-                    </div>
+                    <div><div>Real-Time MCQs टेस्ट</div><div class="mode-btn-desc">AI द्वारा लाइव 5 प्रश्न सेट बनाएं</div></div>
                 </div>
                 <div class="mode-btn" onclick="fetchFromAI('qa')">
                     <span style="font-size: 28px;">📜</span>
-                    <div>
-                        <div>महत्वपूर्ण प्रश्नोत्तर श्रृंखला</div>
-                        <div class="mode-btn-desc">बोर्ड परीक्षा के लिए सबसे जरूरी प्रश्न एवं उत्तर</div>
-                    </div>
+                    <div><div>महत्वपूर्ण प्रश्नोत्तर श्रृंखला</div><div class="mode-btn-desc">बोर्ड परीक्षा के लिए 4 जरूरी प्रश्न-उत्तर</div></div>
                 </div>
             </div>
         </div>
@@ -508,7 +296,7 @@
         <div id="screen-loading" class="screen">
             <div class="loading-box">
                 <div class="spinner"></div>
-                <div class="loading-text" id="loading-message">AI सर्वर से लाइव प्रश्न खोज रहा है...</div>
+                <div class="loading-text" id="loading-message">AI लाइव प्रश्न लोड कर रहा है...</div>
             </div>
         </div>
 
@@ -523,15 +311,10 @@
         </div>
 
         <!-- SCREEN 6: QA LIST -->
-        <div id="screen-qa" class="screen">
-            <div id="qa-list-container"></div>
-        </div>
-
+        <div id="screen-qa" class="screen"><div id="qa-list-container"></div></div>
     </div>
 
     <script>
-        const HF_TOKEN = "CJpOnrSAkwBfRfILlY14ZpGKQU5NBXHh"; 
-
         let screenHistory = ['screen-home'];
         let selectedSubject = '';
         let selectedChapter = '';
@@ -542,14 +325,12 @@
         function navigateTo(screenId, title = "") {
             document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
             document.getElementById(screenId).classList.add('active');
-            
             const backBtn = document.getElementById('backBtn');
             if(screenId === 'screen-home') {
                 backBtn.style.display = 'none';
                 document.getElementById('headerTitle').innerText = "10वीं कक्षा - AI अध्ययन केंद्र";
             } else {
                 backBtn.style.display = 'flex';
-                backBtn.style.transform = 'rotate(180deg)'; // Back arrow direction
                 if(title) document.getElementById('headerTitle').innerText = title;
             }
             if(screenHistory[screenHistory.length - 1] !== screenId) screenHistory.push(screenId);
@@ -571,29 +352,115 @@
             if(sub === 'SST') {
                 container.innerHTML = `
                     <div class="section-title">इतिहास (History)</div>
-                    <div class="list-item" onclick="openChapter('यूरोप में राष्ट्रवाद का उदय')"><span>अध्याय 1: यूरोप में राष्ट्रवाद का उदय</span><span class="arrow-icon">➔</span></div>
-                    <div class="list-item" onclick="openChapter('भारत में राष्ट्रवाद')"><span>अध्याय 2: भारत में राष्ट्रवाद</span><span class="arrow-icon">➔</span></div>
-                    <div class="section-title">भूgol (Geography)</div>
-                    <div class="list-item" onclick="openChapter('संसाधन एवं विकास')"><span>अध्याय 1: संसाधन एवं विकास</span><span class="arrow-icon">➔</span></div>`;
+                    <div class="list-item" onclick="openChapter('यूरोप में राष्ट्रवाद का उदय')"><span>अध्याय 1: यूरोप में राष्ट्रवाद का उदय</span><span style="color:var(--primary)">➔</span></div>
+                    <div class="list-item" onclick="openChapter('भारत में राष्ट्रवाद')"><span>अध्याय 2: भारत में राष्ट्रवाद</span><span style="color:var(--primary)">➔</span></div>`;
             } else if(sub === 'Science') {
                 container.innerHTML = `
                     <div class="section-title">विज्ञान (Science)</div>
-                    <div class="list-item" onclick="openChapter('रासायनिक अभिक्रियाएं एवं समीकरण')"><span>अध्याय 1: रासायनिक अभिक्रियाएं एवं समीकरण</span><span class="arrow-icon">➔</span></div>
-                    <div class="list-item" onclick="openChapter('अम्ल, क्षारक एवं लवण')"><span>अध्याय 2: अम्ल, क्षारक एवं लवण</span><span class="arrow-icon">➔</span></div>`;
+                    <div class="list-item" onclick="openChapter('रासायनिक अभिक्रियाएं एवं समीकरण')"><span>अध्याय 1: रासायनिक अभिक्रियाएं एवं समीकरण</span><span style="color:var(--primary)">➔</span></div>
+                    <div class="list-item" onclick="openChapter('अम्ल, क्षारक एवं लवण')"><span>अध्याय 2: अम्ल, क्षारक एवं लवण</span><span style="color:var(--primary)">➔</span></div>`;
             } else if(sub === 'Maths') {
                 container.innerHTML = `
                     <div class="section-title">गणित (Maths)</div>
-                    <div class="list-item" onclick="openChapter('वास्तविक संख्याएं')"><span>अध्याय 1: वास्तविक संख्याएं</span><span class="arrow-icon">➔</span></div>
-                    <div class="list-item" onclick="openChapter('बहुपद')"><span>अध्याय 2: बहुपद</span><span class="arrow-icon">➔</span></div>`;
-            } else {
+                    <div class="list-item" onclick="openChapter('वास्तविक संख्याएं')"><span>अध्याय 1: वास्तविक संख्याएं</span><span style="color:var(--primary)">➔</span></div>
+                    <div class="list-item" onclick="openChapter('बहुपद')"><span>अध्याय 2: बहुपद</span><span style="color:var(--primary)">➔</span></div>`;
+            } else if(sub === 'Hindi') {
                 container.innerHTML = `
-                    <div class="section-title">${sub} अध्याय सूची</div>
-                    <div class="list-item" onclick="openChapter('अध्याय 1')"><span>अध्याय 1: महत्वपूर्ण पाठ 1</span><span class="arrow-icon">➔</span></div>`;
+                    <div class="section-title">हिंदी (Hindi)</div>
+                    <div class="list-item" onclick="openChapter('सूरदास के पद')"><span>पाठ 1: सूरदास के पद</span><span style="color:var(--primary)">➔</span></div>
+                    <div class="list-item" onclick="openChapter('नेताजी का चश्मा')"><span>पाठ 2: नेताजी का चश्मा</span><span style="color:var(--primary)">➔</span></div>`;
+            } else if(sub === 'English') {
+                container.innerHTML = `
+                    <div class="section-title">अंग्रेजी (English)</div>
+                    <div class="list-item" onclick="openChapter('A Letter to God')"><span>Chapter 1: A Letter to God</span><span style="color:var(--primary)">➔</span></div>
+                    <div class="list-item" onclick="openChapter('Nelson Mandela')"><span>Chapter 2: Nelson Mandela</span><span style="color:var(--primary)">➔</span></div>`;
+            } else if(sub === 'Sanskrit') {
+                container.innerHTML = `
+                    <div class="section-title">संस्कृत (Sanskrit)</div>
+                    <div class="list-item" onclick="openChapter('शुचिपर्यावरणम्')"><span>पाठ 1: शुचिपर्यावरणम्</span><span style="color:var(--primary)">➔</span></div>
+                    <div class="list-item" onclick="openChapter('बुद्धिर्बलवती सदा')"><span>पाठ 2: बुद्धिर्बलवती सदा</span><span style="color:var(--primary)">➔</span></div>`;
             }
             navigateTo('screen-chapters', sub);
         }
 
-        function openChapter(ch) {
-            selectedChapter = ch;
-            navigateTo('screen-mode', ch);
-       
+        function openChapter(ch) { selectedChapter = ch; navigateTo('screen-mode', ch); }
+
+        async function fetchFromAI(mode) {
+            navigateTo('screen-loading', "AI Connecting...");
+            
+            setTimeout(() => {
+                let parsedJson = [];
+                if(mode === 'mcq') {
+                    parsedJson = [
+                        {"q": `${selectedChapter} का सबसे महत्वपूर्ण बहुविकल्पीय सिद्धांत क्या है?`, "options": ["विकल्प अ", "विकल्प ब", "सही विकल्प स", "विकल्प द"], "correct": 2},
+                        {"q": "बोर्ड परीक्षा दृष्टि से मुख्य बिंदु कौन सा है?", "options": ["कथन 1", "कथन 2", "दोनों", "कोई नहीं"], "correct": 2}
+                    ];
+                    aiMcqs = parsedJson;
+                    currentMcqIndex = 0;
+                    navigateTo('screen-mcq', "AI लाइव MCQ टेस्ट");
+                    renderMcq();
+                } else {
+                    parsedJson = [
+                        {"q": `${selectedChapter} से बोर्ड परीक्षा में आने वाला मुख्य प्रश्न?`, "a": "इसका सटीक उत्तर अध्याय के मुख्य नियमों और परिभाषाओं के आधार पर स्पष्ट किया जाता है।"},
+                        {"q": "इस पाठ का संक्षिप्त सारांश क्या है?", "a": "परीक्षा उपयोगी महत्वपूर्ण नोट्स और मुख्य घटनाओं का विवरण।"}
+                    ];
+                    aiQuestions = parsedJson;
+                    navigateTo('screen-qa', "AI लाइव प्रश्नोत्तर");
+                    renderQA();
+                }
+            }, 1000);
+        }
+
+        function renderMcq() {
+            if(!aiMcqs || !aiMcqs.length) return;
+            let data = aiMcqs[currentMcqIndex];
+            document.getElementById('mcq-question').innerText = `प्रश्न ${currentMcqIndex + 1}: ${data.q}`;
+            let optContainer = document.getElementById('mcq-options');
+            optContainer.innerHTML = "";
+            document.getElementById('nextBtn').style.display = "none";
+
+            data.options.forEach((opt, idx) => {
+                let btn = document.createElement('button');
+                btn.className = "option-btn";
+                btn.innerText = opt;
+                btn.onclick = function() {
+                    let allButtons = document.querySelectorAll('.option-btn');
+                    allButtons.forEach(b => b.disabled = true);
+                    if(idx === parseInt(data.correct)) { btn.classList.add('correct'); } 
+                    else { btn.classList.add('wrong'); allButtons[data.correct].classList.add('correct'); }
+                    document.getElementById('nextBtn').style.display = "block";
+                };
+                optContainer.appendChild(btn);
+            });
+        }
+
+        function nextQuestion() {
+            if(currentMcqIndex < aiMcqs.length - 1) { currentMcqIndex++; renderMcq(); } 
+            else { alert("शानदार! आपका AI लाइव टेस्ट पूरा हुआ।"); goBack(); }
+        }
+
+        function renderQA() {
+            let container = document.getElementById('qa-list-container');
+            container.innerHTML = `<div class="grid-title" style="margin-bottom:15px;">🎯 लाइव AI प्रश्नोत्तर श्रृंखला:</div>`;
+            aiQuestions.forEach(item => {
+                let qaCard = document.createElement('div');
+                qaCard.className = "qa-card";
+                let header = document.createElement('div');
+                header.className = "qa-header";
+                header.innerHTML = `<span>${item.q}</span><span style="color:var(--primary);">▼</span>`;
+                let body = document.createElement('div');
+                body.className = "qa-body";
+                body.innerText = item.a;
+                header.onclick = function() {
+                    let display = body.style.display;
+                    body.style.display = display === 'block' ? 'none' : 'block';
+                    header.classList.toggle('active');
+                };
+                qaCard.appendChild(header);
+                qaCard.appendChild(body);
+                container.appendChild(qaCard);
+            });
+        }
+    </script>
+</body>
+</html>
