@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>10वीं कक्षा - AI अध्ययन केंद्र</title>
+    <style>
+        :root {
+            --primary-green: #0b8457;
+            --light-green: #e8f5e9;
+            --dark-green: #065f3e;
+            --correct-color: #2e7d32;
+            --wrong-color: #c62828;
+            --bg-white: #ffffff;
+            --text-dark: #212121;
+            --text-muted: #666666;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: #f7f9fa;
+            color: var(--text-dark);
+            padding-bottom: 30px;
+        }
+
+        .app-header {
+            background-color: var(--bg-white);
+            padding: 20px 16px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            display: flex;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .back-btn {
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: var(--primary-green);
+            cursor: pointer;
+            margin-right: 15px;
+            display: none;
+        }
+
+        .header-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .container {
+            padding: 16px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .screen {
+            display: none;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        .hard-question-card {
+            background-color: #fffde7;
+            border-left: 5px solid #fbc02d;
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 20px;
+        }
+
+        .hard-title {
+            color: #f57f17;
+            font-weight: bold;
+            font-size: 15px;
+            margin-bottom: 5px;
+        }
+
+        .subject-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        .subject-card {
+            background-color: var(--bg-white);
+            border: 1px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 20px 12px;
+            text-align: center;
+            cursor: pointer;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        .subject-card:active {
+            background-color: var(--light-green);
+        }
+
+        .subject-name {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--dark-green);
+        }
+
+        .section-title {
+            font-size: 18px;
+            color: var(--primary-green);
+            margin: 15px 0 10px 0;
+            border-bottom: 2px solid var(--primary-green);
+            padding-bottom: 5px;
+        }
+
+        .list-item {
+            background-color: var(--bg-white);
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--dark-green);
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .mode-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .mode-btn {
+            background-color: var(--bg-white);
+            border: 2px solid var(--primary-green);
+            border-radius: 12px;
+            padding: 25px 20px;
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--primary-green);
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .loading-box {
+            text-align: center;
+            padding: 40px;
+            font-size: 16px;
+            color: var(--primary-green);
+            font-weight: bold;
+        }
+
+        .quiz-card {
+            background-color: var(--bg-white);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        .question-text {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .option-btn {
+            display: block;
+            width: 100%;
+            background-color: var(--bg-white);
+            border: 1px solid #dcdcdc;
+            border-radius: 8px;
+            padding: 14px 16px;
+            margin-bottom: 12px;
+            text-align: left;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .option-btn.correct {
+            background-color: var(--correct-color) !important;
+            color: white !important;
+            border-color: var(--correct-color) !important;
+        }
+
+        .option-btn.wrong {
+            background-color: var(--wrong-color) !important;
+            color: white !important;
+            border-color: var(--wrong-color) !important;
+        }
+
+        .next-btn {
+            background-color: var(--primary-green);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            padding: 10px 24px;
+            font-size: 16px;
+            cursor: pointer;
+            display: none;
+            float: right;
+            margin-top: 10px;
+        }
+
+        .qa-card {
+            background-color: var(--bg-white);
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            margin-bottom: 12px;
+        }
+
+        .qa-header {
+            padding: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .qa-header.active {
+            background-color: var(--light-green);
+        }
+
+        .qa-body {
+            padding: 16px;
+            background-color: #fafafa;
+            display: none;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-header">
+        <button class="back-btn" id="backBtn" onclick="goBack()">←</button>
+        <div class="header-title" id="headerTitle">10वीं कक्षा - AI अध्ययन केंद्र</div>
+    </div>
+
+    <div class="container">
+
+        <!-- SCREEN 1: HOME -->
+        <div id="screen-home" class="screen active">
+            <div class="hard-question-card">
+                <div class="hard-title">🔥 आज का सबसे कठिन प्रश्न</div>
+                <p style="font-weight: 600; margin-bottom: 8px;">प्रश्न: यदि किसी लेंस की क्षमता -2.0 D है, तो इसकी फोकस दूरी क्या होगी और यह किस प्रकार का लेंस है?</p>
+                <details style="cursor: pointer; color: var(--primary-green); font-weight: bold;">
+                    <summary>उत्तर देखें</summary>
+                    <p style="color: #333; margin-top: 5px; background: white; padding: 8px;">उत्तर: फोकस दूरी = -50 cm होगी, और यह एक **अवतल लेंस (Concave Lens)** है।</p>
+                </details>
+            </div>
+
+            <h3 style="margin-bottom: 15px; color: var(--dark-green);">विषय चुनें:</h3>
+            <div class="subject-grid">
+                <div class="subject-card" onclick="openSubject('SST')"><div class="subject-name">🌍 SST</div></div>
+                <div class="subject-card" onclick="openSubject('Science')"><div class="subject-name">🔬 Science</div></div>
+                <div class="subject-card" onclick="openSubject('Maths')"><div class="subject-name">📐 Maths</div></div>
+                <div class="subject-card" onclick="openSubject('Hindi')"><div class="subject-name">✍️ Hindi</div></div>
+                <div class="subject-card" onclick="openSubject('English')"><div class="subject-name">🔤 English</div></div>
+                <div class="subject-card" onclick="openSubject('Sanskrit')"><div class="subject-name">📜 Sanskrit</div></div>
+            </div>
+        </div>
+
+        <!-- SCREEN 2: CHAPTERS -->
+        <div id="screen-chapters" class="screen">
+            <div id="chapters-container"></div>
+        </div>
+
+        <!-- SCREEN 3: MODE SELECTION -->
+        <div id="screen-mode" class="screen">
+            <div class="mode-container">
+                <div class="mode-btn" onclick="fetchFromAI('mcq')">📝 50+ Real-Time MCQs जेनरेट करें</div>
+                <div class="mode-btn" onclick="fetchFromAI('qa')">📜 20+ महत्वपूर्ण प्रश्न (2022 से अब तक)</div>
+            </div>
+        </div>
+
+        <!-- SCREEN 4: LOADING -->
+        <div id="screen-loading" class="screen">
+            <div class="loading-box" id="loading-message">
+                🌐 AI सर्वर से लाइव प्रश्न खोज रहा है... कृपया कुछ सेकंड रुकें।
+            </div>
+        </div>
+
+        <!-- SCREEN 5: MCQ -->
+        <div id="screen-mcq" class="screen">
+            <div class="quiz-card">
+                <div class="question-text" id="mcq-question"></div>
+                <div id="mcq-options"></div>
+                <button class="next-btn" id="nextBtn" onclick="nextQuestion()">अगला प्रश्न ➔</button>
+                <div style="clear: both;"></div>
+            </div>
+        </div>
+
+        <!-- SCREEN 6: QA LIST -->
+        <div id="screen-qa" class="screen">
+            <div id="qa-list-container"></div>
+        </div>
+
+    </div>
+
+    <script>
+        // Integrating your newly provided connection token
+        const HF_TOKEN = "CJpOnrSAkwBfRfILlY14ZpGKQU5NBXHh"; 
+
+        let screenHistory = ['screen-home'];
+        let selectedSubject = '';
+        let selectedChapter = '';
+        let aiMcqs = [];
+        let aiQuestions = [];
+        let currentMcqIndex = 0;
+
+        function navigateTo(screenId, title = "") {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(screenId).classList.add('active');
+            
+            if(screenId === 'screen-home') {
+                document.getElementById('backBtn').style.display = 'none';
+                document.getElementById('headerTitle').innerText = "10वीं कक्षा - AI अध्ययन केंद्र";
+            } else {
+                document.getElementById('backBtn').style.display = 'block';
+                if(title) document.getElementById('headerTitle').innerText = title;
+            }
+            if(screenHistory[screenHistory.length - 1] !== screenId) screenHistory.push(screenId);
+        }
+
+        function goBack() {
+            if(screenHistory.length > 1) {
+                screenHistory.pop();
+                let prevScreen = screenHistory[screenHistory.length - 1];
+                navigateTo(prevScreen, prevScreen === 'screen-chapters' ? selectedSubject : (prevScreen === 'screen-mode' ? selectedChapter : ""));
+                screenHistory.pop();
+            }
+        }
+
+        function openSubject(sub) {
+            selectedSubject = sub;
+            let container = document.getElementById('chapters-container');
+            
+            if(sub === 'SST') {
+                container.innerHTML = `
+                    <div class="section-title">इतिहास (History)</div>
+                    <div class="list-item" onclick="openChapter('यूरोप में राष्ट्रवाद का उदय')">अध्याय 1: यूरोप में राष्ट्रवाद का उदय</div>
+                    <div class="list-item" onclick="openChapter('भारत में राष्ट्रवाद')">अध्याय 2: भारत में राष्ट्रवाद</div>
+                    <div class="section-title">भूगोल (Geography)</div>
+                    <div class="list-item" onclick="openChapter('संसाधन एवं विकास')">अध्याय 1: संसाधन एवं विकास</div>`;
+            } else if(sub === 'Science') {
+                container.innerHTML = `
+                    <div class="section-title">विज्ञान (Science)</div>
+                    <div class="list-item" onclick="openChapter('रासायनिक अभिक्रियाएं एवं समीकरण')">अध्याय 1: रासायनिक अभिक्रियाएं एवं समीकरण</div>
+                    <div class="list-item" onclick="openChapter('अम्ल, क्षारक एवं लवण')">अध्याय 2: अम्ल, क्षारक एवं लवण</div>`;
+            } else if(sub === 'Maths') {
+                container.innerHTML = `
+                    <div class="section-title">गणित (Maths)</div>
+                    <div class="list-item" onclick="openChapter('वास्तविक संख्याएं')">अध्याय 1: वास्तविक संख्याएं</div>
+                    <div class="list-item" onclick="openChapter('बहुपद')">अध्याय 2: बहुपद</div>`;
+            } else {
+                container.innerHTML = `
+                    <div class="section-title">${sub} अध्याय सूची</div>
+                    <div class="list-item" onclick="openChapter('अध्याय 1')">अध्याय 1: महत्वपूर्ण पाठ 1</div>`;
+            }
+            navigateTo('screen-chapters', sub);
+        }
+
+        function openChapter(ch) {
+            selectedChapter = ch;
+            navigateTo('screen-mode', ch);
+        }
+
+        async function fetchFromAI(mode) {
+            document.getElementById('loading-message').innerText = "🌐 AI सर्वर से लाइव प्रश्न खोज रहा है... कृपया कुछ सेकंड रुकें।";
+            navigateTo('screen-loading', "AI Connecting...");
+            
+            let systemPrompt = "";
+            if(mode === 'mcq') {
+                systemPrompt = `Generate exactly 5 highly important unique multiple choice questions for 10th Class Hindi medium. Subject: "${selectedSubject}", Chapter: "${selectedChapter}". Output MUST be a strict valid JSON array only, no explanation wrappers: [{"q": "प्रश्न text", "options": ["Ans1", "Ans2", "Ans3", "Ans4"], "correct": 0}].`;
+            } else {
+                systemPrompt = `Generate exactly 4 descriptive board exam questions with answers for 10th Class Hindi medium. Subject: "${selectedSubject}", Chapter: "${selectedChapter}". Output MUST be a strict valid JSON array only: [{"q": "प्रश्न", "a": "उत्तर"}].`;
+            }
+
+            try {
+                let response = await fetch("https://api-inference.huggingface.co/models/MistralAI/Mistral-7B-Instruct-v0.3", {
+                    method: "POST",
+                    headers: { 
+                        "Content-Type": "application/json",
+                        "Authorization": `Bearer hf_${HF_TOKEN}`
+                    },
+                    body: JSON.stringify({ 
+                        inputs: `<s>[INST] ${systemPrompt} [/INST]`,
+                        parameters: { max_new_tokens: 1000, return_full_text: false }
+                    })
+                });
+
+                if (!response.ok) throw new Error(`HTTP ${response.status}`);
+
+                let resData = await response.json();
+                let cleanRawText = resData[0].generated_text.trim();
+                
+                let startIdx = cleanRawText.indexOf('[');
+                let endIdx = cleanRawText.lastIndexOf(']');
+                if(startIdx !== -1 && endIdx !== -1) cleanRawText = cleanRawText.substring(startIdx, endIdx + 1);
+
+                let parsedJson = JSON.parse(cleanRawText);
+
+                if(mode === 'mcq') {
+                    aiMcqs = parsedJson;
+                    currentMcqIndex = 0;
+                    navigateTo('screen-mcq', "AI लाइव MCQ टेस्ट");
+                    renderMcq();
+                } else {
+                    aiQuestions = parsedJson;
+                    navigateTo('screen-qa', "AI लाइव महत्वपूर्ण प्रश्न");
+                    renderQA();
+                }
+            } catch (err) {
+                console.error("Connection Fail:", err);
+                document.getElementById('loading-message').innerHTML = `
+                    <div style="color:var(--wrong-color); background:white; padding:15px; border-radius:8px; text-align:left;">
+                        <p><strong>❌ कनेक्शन एरर:</strong> AI सर्वर लोड नहीं हो पाया।</p>
+                        <p style="font-family:monospace; font-size:12px; margin-top:5px;">${err.message}</p>
+                        <button onclick="goBack()" style="margin-top:15px; background:var(--primary-green); color:white; border:none; padding:8px 16px; border-radius:4px;">पीछे जाएं</button>
+                    </div>`;
+            }
+        }
+
+        function renderMcq() {
+            if(!aiMcqs || !aiMcqs.length) return;
+            let data = aiMcqs[currentMcqIndex];
+            document.getElementById('mcq-question').innerText = `प्रश्न ${currentMcqIndex + 1}: ${data.q}`;
+            let optContainer = document.getElementById('mcq-options');
+            optContainer.innerHTML = "";
+            document.getElementById('nextBtn').style.display = "none";
+
+            data.options.forEach((opt, idx) => {
+                let btn = document.createElement('button');
+                btn.className = "option-btn";
+                btn.innerText = opt;
+                btn.onclick = function() {
+                    let allButtons = document.querySelectorAll('.option-btn');
+                    allButtons.forEach(b => b.disabled = true);
+                    if(idx === parseInt(data.correct)) {
+                        btn.classList.add('correct');
+                    } else {
+                        btn.classList.add('wrong');
+                        allButtons[data.correct].classList.add('correct');
+                    }
+                    document.getElementById('nextBtn').style.display = "block";
+                };
+                optContainer.appendChild(btn);
+            });
+        }
+
+        function nextQuestion() {
+            if(currentMcqIndex < aiMcqs.length - 1) {
+                currentMcqIndex++;
+                renderMcq();
+            } else {
+                alert("शानदार! टेस्ट पूरा हुआ।");
+                goBack();
+            }
+        }
+
+        function renderQA() {
+            let container = document.getElementById('qa-list-container');
+            container.innerHTML = `<h3 style='margin-bottom:15px; color:var(--dark-green);'>लाइव AI महत्वपूर्ण प्रश्नोत्तर श्रृंखला:</h3>`;
+            
+            aiQuestions.forEach(item => {
+                let qaCard = document.createElement('div');
+                qaCard.className = "qa-card";
+                
+                let header = document.createElement('div');
+                header.className = "qa-header";
+                header.innerText = item.q + " ▼";
+                
+                let body = document.createElement('div');
+                body.className = "qa-body";
+                body.innerText = item.a;
+                
+                header.onclick = function() {
+                    let display = body.style.display;
+                    body.style.display = display === 'block' ? 'none' : 'block';
+                    header.classList.toggle('active');
+                };
+                
+                qaCard.appendChild(header);
+                qaCard.appendChild(body);
+                container.appendChild(qaCard);
+            });
+        }
+    </script>
+</body>
+</html>
