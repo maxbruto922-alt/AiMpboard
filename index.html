@@ -93,12 +93,6 @@
 
         .screen {
             display: none;
-            animation: fadeIn 0.2s ease-out forwards;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(5px); }
-            to { opacity: 1; transform: translateY(0); }
         }
 
         .screen.active { display: block; }
@@ -304,19 +298,19 @@
 
     <div class="app-header">
         <div class="header-left">
-            <button class="back-btn" id="backBtn">←</button>
+            <button class="back-btn" id="backBtn" onclick="goBack()">←</button>
             <div class="header-title" id="headerTitle">10वीं कक्षा - AI अध्ययन केंद्र</div>
         </div>
-        <button class="key-btn" id="keyToggleBtn">🔑 AI Code</button>
+        <button class="key-btn" onclick="toggleKeyCard()">🔑 AI Code</button>
     </div>
 
     <div class="container">
-        <!-- ADMIN MODAL SETUP -->
+        <!-- ADMIN KEY SECTION -->
         <div id="key-card" class="key-setup-card" style="display: none;">
             <p>Admin Mode: केवल आपके लिए Real AI एक्टिवेट करने के लिए यहाँ Gemini API Key डालें:</p>
             <div class="key-input-group">
                 <input type="password" id="apiKeyInput" class="key-input" placeholder="AIzaSy... Key दर्ज करें">
-                <button class="key-save-btn" id="saveKeyBtn">Activate AI</button>
+                <button class="key-save-btn" onclick="saveApiKey()">Activate AI</button>
             </div>
         </div>
 
@@ -324,7 +318,7 @@
         <div id="screen-home" class="screen active">
             <div class="hard-question-card">
                 <div class="hard-title">🔥 आज का सबसे कठिन प्रश्न</div>
-                <p>यदि किसी लेंस की क्षमता -2.0 D है, तो इसकी फोकस दूरी क्या होगी और यह किस प्रकार का लेंस है?</p>
+                <p>यदि किसी लेंस की क्षमता -2.0 D hai, तो इसकी फोकस दूरी क्या होगी और यह किस प्रकार का लेंस है?</p>
                 <details>
                     <summary>उत्तर देखें</summary>
                     <div class="answer-box">उत्तर: फोकस दूरी = -50 cm होगी, और यह एक अवतल लेंस (Concave Lens) है।</div>
@@ -333,12 +327,12 @@
 
             <div class="grid-title">📚 अपना विषय चुनिए:</div>
             <div class="subject-grid">
-                <div class="subject-card" data-sub="SST"><div class="subject-icon">🌍</div><div class="subject-name">SST</div></div>
-                <div class="subject-card" data-sub="Science"><div class="subject-icon">🔬</div><div class="subject-name">Science</div></div>
-                <div class="subject-card" data-sub="Maths"><div class="subject-icon">📐</div><div class="subject-name">Maths</div></div>
-                <div class="subject-card" data-sub="Hindi"><div class="subject-icon">✍️</div><div class="subject-name">Hindi</div></div>
-                <div class="subject-card" data-sub="English"><div class="subject-icon">🔤</div><div class="subject-name">English</div></div>
-                <div class="subject-card" data-sub="Sanskrit"><div class="subject-icon">📜</div><div class="subject-name">Sanskrit</div></div>
+                <div class="subject-card" onclick="openSubject('SST')"><div class="subject-icon">🌍</div><div class="subject-name">SST</div></div>
+                <div class="subject-card" onclick="openSubject('Science')"><div class="subject-icon">🔬</div><div class="subject-name">Science</div></div>
+                <div class="subject-card" onclick="openSubject('Maths')"><div class="subject-icon">📐</div><div class="subject-name">Maths</div></div>
+                <div class="subject-card" onclick="openSubject('Hindi')"><div class="subject-icon">✍️</div><div class="subject-name">Hindi</div></div>
+                <div class="subject-card" onclick="openSubject('English')"><div class="subject-icon">🔤</div><div class="subject-name">English</div></div>
+                <div class="subject-card" onclick="openSubject('Sanskrit')"><div class="subject-icon">📜</div><div class="subject-name">Sanskrit</div></div>
             </div>
         </div>
 
@@ -349,12 +343,12 @@
         <div id="screen-mode" class="screen">
             <div class="grid-title">तैयारी का माध्यम चुनें:</div>
             <div class="mode-container">
-                <div class="mode-btn" data-mode="mcq">
+                <div class="mode-btn" onclick="fetchFromAI('mcq')">
                     <span style="font-size: 28px;">📝</span>
                     <div><div>महत्वपूर्ण MCQs टेस्ट</div><div class="mode-btn-desc" id="mcq-desc">मोस्ट इंपोर्टेंट परीक्षा प्रश्नोत्तरी</div></div>
                     <span class="mode-badge" id="mcq-badge">Offline Fixed</span>
                 </div>
-                <div class="mode-btn" data-mode="qa">
+                <div class="mode-btn" onclick="fetchFromAI('qa')">
                     <span style="font-size: 28px;">📜</span>
                     <div><div>महत्वपूर्ण प्रश्नोत्तर श्रृंखला</div><div class="mode-btn-desc" id="qa-desc">बोर्ड परीक्षा के संभावित मुख्य प्रश्न</div></div>
                     <span class="mode-badge" id="qa-badge">Offline Fixed</span>
@@ -375,7 +369,7 @@
             <div class="quiz-card">
                 <div class="question-text" id="mcq-question"></div>
                 <div id="mcq-options"></div>
-                <button class="next-btn" id="nextBtn">अगला प्रश्न ➔</button>
+                <button class="next-btn" id="nextBtn" onclick="nextQuestion()">अगला प्रश्न ➔</button>
                 <div style="clear: both;"></div>
             </div>
         </div>
@@ -413,14 +407,6 @@
                     "qa": [
                         {"q": "संतुलित रासायनिक समीकरण क्यों आवश्यक है?", "a": "द्रव्यमान संरक्षण के नियम का पालन करने के लिए समीकरण संतुलित करना आवश्यक है।"}
                     ]
-                },
-                "अम्ल, क्षारक एवं लवण": {
-                    "mcq": [
-                        {"q": "शुद्ध जल का pH मान कितना होता है?", "options": ["0", "7", "14", "5"], "correct": 1}
-                    ],
-                    "qa": [
-                        {"q": "POP को आर्द्रता-रोधी बर्तन में क्यों रखते हैं?", "a": "ताकि यह नमी सोखकर जिप्सम बनकर कठोर न हो जाए।"}
-                    ]
                 }
             },
             "Maths": {
@@ -429,15 +415,7 @@
                         {"q": "दो अभाज्य संख्याओं का HCF हमेशा क्या होता है?", "options": ["0", "1", "2", "गुणनफल"], "correct": 1}
                     ],
                     "qa": [
-                        {"q": "सिद्ध कीजिए कि √2 अपरिमेय है।", "a": "इसे विरोधाभास विधि द्वारा p/q मानकर सह-अभाज्य पूर्णांकों के नियम से अपरिमेय सिद्ध किया जाता है।"}
-                    ]
-                },
-                "बहुपद": {
-                    "mcq": [
-                        {"q": "रैखिक बहुपद के शून्यकों की संख्या कितनी होती है?", "options": ["0", "1", "2", "3"], "correct": 1}
-                    ],
-                    "qa": [
-                        {"q": "द्विघात बहुपद के शून्यकों का योगफल क्या है?", "a": "योगफल (α + β) = -b/a होता है।"}
+                        {"q": "सिद्ध कीजिए कि √2 अपरिमेय है।", "a": "इसे p/q मानकर सह-अभाज्य पूर्णांकों के नियम से अपरिमेय सिद्ध किया जाता है।"}
                     ]
                 }
             },
@@ -449,14 +427,6 @@
                     "qa": [
                         {"q": "उद्धव को भाग्यवान कहने में क्या व्यंग्य है?", "a": "व्यंग्य यह है कि कृष्ण के निकट रहकर भी वे प्रेम बंधन से अछूते रहे।"}
                     ]
-                },
-                "नेताजी का चश्मा": {
-                    "mcq": [
-                        {"q": "नेताजी की मूर्ति पर चश्मा कौन बदलता था?", "options": ["पानवाला", "हालदार साहब", "कैप्टन चश्मेवाला", "मास्टर मोतीलाल"], "correct": 2}
-                    ],
-                    "qa": [
-                        {"q": "चश्मेवाले के प्रति हालदार साहब के भाव कैसे थे?", "a": "उनके मन में कैप्टन के देशभक्ति भाव के प्रति गहरा आदर था।"}
-                    ]
                 }
             },
             "English": {
@@ -465,15 +435,7 @@
                         {"q": "What did Lencho ask God for?", "options": ["100 Pesos", "50 Pesos", "New House", "Tractor"], "correct": 0}
                     ],
                     "qa": [
-                        {"q": "Why did Lencho write a letter to God?", "a": "Because hailstorms completely destroyed his corn fields and he had deep faith in God."}
-                    ]
-                },
-                "Nelson Mandela": {
-                    "mcq": [
-                        {"q": "What is a nation's greatest wealth according to Mandela?", "options": ["Gold", "Gems", "People", "Mines"], "correct": 2}
-                    ],
-                    "qa": [
-                        {"q": "What twin obligations does Mandela mention?", "a": "Obligation to his family/parents and obligation to his people/country."}
+                        {"q": "Why did Lencho write a letter to God?", "a": "Because hailstorms completely destroyed his corn fields."}
                     ]
                 }
             },
@@ -483,15 +445,7 @@
                         {"q": "महानगरेषु जीवनं कीदृशं जातम्?", "options": ["दुर्वहम्", "सुकरम्", "सरलम्", "सुखदम्"], "correct": 0}
                     ],
                     "qa": [
-                        {"q": "कविः किमर्थं प्रकृतेः शरणम् इच्छति?", "a": "महानगराणां प्रदूषित वातावरणात् दूरे शुद्ध जीवनार्थं कविः प्रकृतेः शरणम् इच्छति।"}
-                    ]
-                },
-                "बुद्धिर्बलवती सदा": {
-                    "mcq": [
-                        {"q": "बुद्धिमती मार्गे कं ददर्श?", "options": ["सिंहम्", "व्याघ्रम्", "वानरम्", "भल्लूकम्"], "correct": 1}
-                    ],
-                    "qa": [
-                        {"q": "बुद्धिमती केन विमुक्ता जाता?", "a": "बुद्धिमती स्वकीया तीक्ष्ण-बुद्ध्या व्याघ्रस्य भयात् मुक्ता अभवत्।"}
+                        {"q": "कविः किमर्थं प्रकृतेः शरणम् इच्छति?", "a": "महानगराणां प्रदूषित वातावरणात् दूरे शुद्ध जीवनार्थं।"}
                     ]
                 }
             }
@@ -504,19 +458,71 @@
         let aiQuestions = [];
         let currentMcqIndex = 0;
 
-        // Force Attach Event Listeners on DOM Load to prevent mobile freezes
-        document.addEventListener("DOMContentLoaded", () => {
-            // Check stored key
+        window.onload = function() {
             try {
                 let savedKey = localStorage.getItem('gemini_user_key');
                 if(savedKey && savedKey.startsWith('AIzaSy')) {
                     document.getElementById('apiKeyInput').value = savedKey;
                     updateBadgeStatus(true);
                 }
-            } catch(e) { console.log(e); }
+            } catch(e) {}
+        }
 
-            // Grid card clicks
-            document.querySelectorAll('.subject-card').forEach(card => {
-                card.addEventListener('click', (e) => {
-                    let sub = card.getAttribute('data-sub');
-                  
+        function toggleKeyCard() {
+            let card = document.getElementById('key-card');
+            card.style.display = card.style.display === 'none' ? 'block' : 'none';
+        }
+
+        function saveApiKey() {
+            let key = document.getElementById('apiKeyInput').value.trim();
+            if(key.startsWith('AIzaSy')) {
+                localStorage.setItem('gemini_user_key', key);
+                alert('🚀 Real AI Mode Active!');
+                document.getElementById('key-card').style.display = 'none';
+                updateBadgeStatus(true);
+            } else if(key === "") {
+                localStorage.removeItem('gemini_user_key');
+                alert('Offline Mode Active.');
+                document.getElementById('key-card').style.display = 'none';
+                updateBadgeStatus(false);
+            } else {
+                alert('Invalid API Key!');
+            }
+        }
+
+        function updateBadgeStatus(isAI) {
+            document.getElementById('mcq-badge').innerText = isAI ? "Real AI Live" : "Offline Fixed";
+            document.getElementById('qa-badge').innerText = isAI ? "Real AI Live" : "Offline Fixed";
+        }
+
+        function navigateTo(screenId, title = "") {
+            document.querySelectorAll('.screen').forEach(s => s.style.display = 'none');
+            document.getElementById(screenId).style.display = 'block';
+            
+            const backBtn = document.getElementById('backBtn');
+            if(screenId === 'screen-home') {
+                backBtn.style.display = 'none';
+                document.getElementById('headerTitle').innerText = "10वीं कक्षा - AI अध्ययन केंद्र";
+            } else {
+                backBtn.style.display = 'inline-block';
+                if(title) document.getElementById('headerTitle').innerText = title;
+            }
+            if(screenHistory[screenHistory.length - 1] !== screenId) screenHistory.push(screenId);
+        }
+
+        function goBack() {
+            if(screenHistory.length > 1) {
+                screenHistory.pop();
+                let prevScreen = screenHistory[screenHistory.length - 1];
+                navigateTo(prevScreen, prevScreen === 'screen-chapters' ? selectedSubject : (prevScreen === 'screen-mode' ? selectedChapter : ""));
+                screenHistory.pop();
+            }
+        }
+
+        function openSubject(sub) {
+            selectedSubject = sub;
+            let container = document.getElementById('chapters-container');
+            container.innerHTML = `<div class="section-title">${sub} अध्याय सूची</div>`;
+            
+            if(staticDatabase[sub]) {
+                Object.keys(staticDatabase[               
